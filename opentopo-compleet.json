@@ -1,0 +1,510 @@
+{
+  "version": 8,
+  "name": "OpenTopo Compleet - BRT + BGT (1 Bron)",
+  "center": [5.7069, 51.2517],
+  "zoom": 16,
+  "glyphs": "https://api.pdok.nl/kadaster/brt-achtergrondkaart/ogc/v1/resources/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "opentopo": {
+      "type": "vector",
+      "tiles": [
+        "https://opentopo-tiles.n-kamphuis.workers.dev/{z}/{y}/{x}.mvt"
+      ],
+      "minzoom": 0,
+      "maxzoom": 17
+    }
+  },
+  "layers": [
+    {
+      "id": "Achtergrond",
+      "type": "background",
+      "paint": {
+        "background-color": "#F6F5F0"
+      }
+    },
+    {
+      "id": "BRT - Onderlegger Nederland",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "nederland",
+      "maxzoom": 17,
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "vistext"],
+          "(zee)water", "#A9D4EE",
+          "land/grens (NL)", "#F6F5F0",
+          "onderlegger Nederland", "#F6F5F0",
+          "transparent"
+        ]
+      }
+    },
+    {
+      "id": "BRT - Bodemgebruik",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "terreinvlak",
+      "maxzoom": 17,
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "vistext"],
+          "bos", "#C4DCB5",
+          "bos: dras, moeras, riet", "#B9D4AD",
+          "heide", "#E2CCE0",
+          "heide: dras, moeras, riet", "#D9C1D7",
+          "zand", "#F5ECC6",
+          "zand: dras, moeras, riet", "#EFE6BF",
+          "bebouwd gebied", "#EAE5DE",
+          "steenglooing", "#C4C2BC",
+          "aanlegsteiger", "#CFCBC4",
+          "zee", "#A9D4EE",
+          "meer, plas", "#A9D4EE",
+          "transparent"
+        ]
+      }
+    },
+    {
+      "id": "BRT - Water",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "waterdeelvlak",
+      "maxzoom": 17,
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "vistext"],
+          "zee", "#A9D4EE",
+          "meer, plas", "#A9D4EE",
+          "waterloop", "#A9D4EE",
+          "droogvallend", "#C2E0F2",
+          "transparent"
+        ],
+        "fill-outline-color": "#88B9D8"
+      }
+    },
+    {
+      "id": "BRT - Wegen (vlak)",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "wegdeelvlak",
+      "maxzoom": 17,
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "vistext"],
+          "E-weg", "#F4C373",
+          "autosnelweg", "#F4C373",
+          "autosnelweg op brug", "#F4C373",
+          "autosnelweg oprit/afrit", "#F4C373",
+          "hoofdweg", "#F9DD96",
+          "hoofdweg op brug", "#F9DD96",
+          "hoofdweg oprit/afrit", "#F9DD96",
+          "regionale weg", "#F9E6AE",
+          "regionale weg op brug", "#F9E6AE",
+          "regionale weg oprit/afrit", "#F9E6AE",
+          "lokale weg", "#FFFFFF",
+          "lokale weg op brug", "#FFFFFF",
+          "straat", "#FFFFFF",
+          "straat op brug", "#FFFFFF",
+          "fietspad", "#F2D2CE",
+          "overig", "#E6E2DA",
+          "transparent"
+        ]
+      }
+    },
+    {
+      "id": "BRT - Wegen (contour)",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "wegdeellijn",
+      "maxzoom": 17,
+      "paint": {
+        "line-color": [
+          "match",
+          ["get", "vistext"],
+          "E-weg", "#C98C32",
+          "autosnelweg", "#C98C32",
+          "hoofdweg", "#C9A14A",
+          "regionale weg", "#C9B06B",
+          "#C8C3BA"
+        ],
+        "line-width": [
+          "match",
+          ["get", "vistext"],
+          "E-weg", 5,
+          "autosnelweg", 4.5,
+          "hoofdweg", 3.5,
+          "regionale weg", 3,
+          "lokale weg", 2.2,
+          "straat", 1.8,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "BRT - Wegen (lijn)",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "wegdeellijn",
+      "maxzoom": 17,
+      "paint": {
+        "line-color": [
+          "match",
+          ["get", "vistext"],
+          "E-weg", "#F4C373",
+          "autosnelweg", "#F4C373",
+          "autosnelweg op brug", "#F4C373",
+          "autosnelweg oprit/afrit", "#F4C373",
+          "hoofdweg", "#F9DD96",
+          "hoofdweg op brug", "#F9DD96",
+          "hoofdweg oprit/afrit", "#F9DD96",
+          "regionale weg", "#F9E6AE",
+          "regionale weg op brug", "#F9E6AE",
+          "regionale weg oprit/afrit", "#F9E6AE",
+          "lokale weg", "#FFFFFF",
+          "lokale weg op brug", "#FFFFFF",
+          "straat", "#FFFFFF",
+          "straat op brug", "#FFFFFF",
+          "fietspad", "#F2D2CE",
+          "overig", "#E6E2DA",
+          "transparent"
+        ],
+        "line-width": [
+          "match",
+          ["get", "vistext"],
+          "E-weg", 3.4,
+          "autosnelweg", 3,
+          "hoofdweg", 2.2,
+          "regionale weg", 1.8,
+          "lokale weg", 1.2,
+          "straat", 1,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "BRT - Gebouwen",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "gebouwvlak",
+      "maxzoom": 17,
+      "paint": {
+        "fill-color": "#DDD0C8",
+        "fill-outline-color": "#B3A197"
+      }
+    },
+    {
+      "id": "BRT - Spoorwegen",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "spoorbaandeellijn",
+      "maxzoom": 17,
+      "paint": {
+        "line-color": "#6E6E6E",
+        "line-width": 1.4,
+        "line-dasharray": [4, 2]
+      }
+    },
+    {
+      "id": "BRT - Waternamen",
+      "type": "symbol",
+      "source": "opentopo",
+      "source-layer": "waterdeelvlak_label",
+      "maxzoom": 17,
+      "layout": {
+        "text-field": "{naam}",
+        "text-font": ["Liberation Sans Italic"],
+        "text-size": 11
+      },
+      "paint": {
+        "text-color": "#3C769B",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "BRT - Straatnamen",
+      "type": "symbol",
+      "source": "opentopo",
+      "source-layer": "straatnamen",
+      "maxzoom": 17,
+      "layout": {
+        "text-field": "{label}",
+        "text-font": ["Liberation Sans Regular"],
+        "text-size": 11,
+        "symbol-placement": "line"
+      },
+      "paint": {
+        "text-color": "#4A4742",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "BRT - Plaats- en wijknamen",
+      "type": "symbol",
+      "source": "opentopo",
+      "source-layer": "annotaties",
+      "maxzoom": 17,
+      "layout": {
+        "text-field": "{label}",
+        "text-font": [
+          "match",
+          ["get", "vistext"],
+          "wijknamen", ["literal", ["Liberation Sans Italic"]],
+          "A-wegnummers", ["literal", ["Liberation Sans Bold"]],
+          "N-wegnummers", ["literal", ["Liberation Sans Bold"]],
+          ["literal", ["Liberation Sans Regular"]]
+        ],
+        "text-size": [
+          "match",
+          ["get", "vistext"],
+          "plaatsnamen", 14,
+          "wijknamen", 12,
+          "buurtnamen", 11,
+          11
+        ]
+      },
+      "paint": {
+        "text-color": [
+          "match",
+          ["get", "vistext"],
+          "A-wegnummers", "#FFFFFF",
+          "N-wegnummers", "#2C2A26",
+          "wijknamen", "#5C574F",
+          "#2C2A26"
+        ],
+        "text-halo-color": [
+          "match",
+          ["get", "vistext"],
+          "A-wegnummers", "#D9534F",
+          "N-wegnummers", "#F4D66C",
+          "#FFFFFF"
+        ],
+        "text-halo-width": [
+          "match",
+          ["get", "vistext"],
+          "A-wegnummers", 4,
+          "N-wegnummers", 3,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "BGT - Begroeid terrein",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "begroeidterreindeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "fysiek_voorkomen"],
+          "loofbos", "#C4DCB5",
+          "naaldbos", "#B3D1A3",
+          "gemengd bos", "#BDD8AD",
+          "houtwal", "#B8D3A8",
+          "groenvoorziening", "#D5E6BF",
+          "struiken", "#CCE0B4",
+          "grasland overig", "#E4EED4",
+          "grasland agrarisch", "#EAF2DC",
+          "bouwland", "#F1EEDB",
+          "boomteelt", "#DCE8C6",
+          "fruitteelt", "#DCE8C6",
+          "heide", "#E2CCE0",
+          "duin", "#F3EBC8",
+          "moeras", "#CFE3D2",
+          "rietland", "#D5E4CE",
+          "kwelder", "#D7E4D3",
+          "#E4EED4"
+        ],
+        "fill-outline-color": "#CAD8B8"
+      }
+    },
+    {
+      "id": "BGT - Onbegroeid terrein & Erf",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "onbegroeidterreindeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "fysiek_voorkomen"],
+          "erf", "#EFECE4",
+          "gesloten verharding", "#E3E1DB",
+          "open verharding", "#E9E7E1",
+          "half verhard", "#EAE6DC",
+          "onverhard", "#ECE6D8",
+          "zand", "#F5ECC6",
+          "#EFECE4"
+        ],
+        "fill-outline-color": "#DCD8CE"
+      }
+    },
+    {
+      "id": "BGT - Ondersteunend waterdeel (oever)",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "ondersteunendwaterdeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": "#CEE3D8",
+        "fill-outline-color": "#A7C9C0"
+      }
+    },
+    {
+      "id": "BGT - Water",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "waterdeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "type"],
+          "greppel, droge sloot", "#CBE3EE",
+          "#A9D4EE"
+        ],
+        "fill-outline-color": "#7EB4D6"
+      }
+    },
+    {
+      "id": "BGT - Bermen & Verkeerseilanden",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "ondersteunendwegdeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "functie"],
+          "berm", "#DDE9CA",
+          "verkeerseiland", "#E2DFD7",
+          "#E2E8D5"
+        ],
+        "fill-outline-color": "#C9D3BA"
+      }
+    },
+    {
+      "id": "BGT - Wegen",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "wegdeel",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "functie"],
+          "rijbaan autosnelweg", "#F4C373",
+          "rijbaan autoweg", "#F9DD96",
+          "rijbaan regionale weg", "#F9E6AE",
+          "rijbaan lokale weg", "#FFFFFF",
+          "woonerf", "#F7F4EC",
+          "fietspad", "#F2D2CE",
+          "voetpad", "#EBE8E2",
+          "voetpad op trap", "#E3DFD7",
+          "voetgangersgebied", "#EEEBE4",
+          "parkeervlak", "#E3E0D9",
+          "inrit", "#EAE7E0",
+          "OV-baan", "#EFE0C9",
+          "spoorbaan", "#DDDAD4",
+          "#F5F3EE"
+        ],
+        "fill-outline-color": "#C6C1B8"
+      }
+    },
+    {
+      "id": "BGT - Overbruggingen (bruggen/viaducten)",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "overbruggingsdeel",
+      "filter": ["==", "status", "bestaand"],
+      "paint": {
+        "fill-color": "#E8E4DC",
+        "fill-outline-color": "#9E988E"
+      }
+    },
+    {
+      "id": "BGT - Spoorwegen",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "spoor",
+      "filter": ["==", "status", "bestaand"],
+      "paint": {
+        "line-color": "#6E6E6E",
+        "line-width": 1.6,
+        "line-dasharray": [4, 2]
+      }
+    },
+    {
+      "id": "BGT - Scheidingen (muren/hekken)",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "scheiding",
+      "filter": ["==", "status", "bestaand"],
+      "paint": {
+        "line-color": "#B5AEA3",
+        "line-width": 0.9
+      }
+    },
+    {
+      "id": "BGT - Panden (vulling)",
+      "type": "fill",
+      "source": "opentopo",
+      "source-layer": "pand",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "fill-color": "#DDD0C8"
+      }
+    },
+    {
+      "id": "BGT - Panden (contour)",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "pand",
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "line-color": "#A39085",
+        "line-width": 0.9
+      }
+    },
+    {
+      "id": "BGT - Huisnummers",
+      "type": "symbol",
+      "source": "opentopo",
+      "source-layer": "pand_nummeraanduiding",
+      "minzoom": 18,
+      "filter": ["==", "status", "bestaand"],
+      "layout": {
+        "text-field": "{tekst}",
+        "text-font": ["Liberation Sans Regular"],
+        "text-size": 10,
+        "text-allow-overlap": false
+      },
+      "paint": {
+        "text-color": "#5C4E46",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "BGT - Straatnamen",
+      "type": "symbol",
+      "source": "opentopo",
+      "source-layer": "openbareruimtelabel",
+      "filter": ["==", "status", "bestaand"],
+      "layout": {
+        "text-field": "{openbareruimtenaam}",
+        "text-font": ["Liberation Sans Regular"],
+        "text-size": 12
+      },
+      "paint": {
+        "text-color": "#3D3A35",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.6
+      }
+    }
+  ]
+}
