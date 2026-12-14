@@ -466,11 +466,9 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "pand_nummeraanduiding",
-      "minzoom": 17,
-      "maxzoom": 18,
+      "minzoom": 18.5,
       "filter": ["==", "status", "bestaand"],
       "layout": {
-        "visibility": "none",
         "text-field": "{tekst}",
         "text-font": ["Liberation Sans Regular"],
         "text-size": 10,
@@ -488,8 +486,7 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "openbareruimtelabel",
-      "minzoom": 17,
-      "maxzoom": 18,
+      "minzoom": 18,
       "filter": ["==", "status", "bestaand"],
       "layout": {
         "text-field": "{openbareruimtenaam}",
