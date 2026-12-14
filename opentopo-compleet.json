@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "name": "OpenTopo Compleet - BRT + BGT (1 Bron)",
+  "name": "OpenTopo Compleet - BRT + BGT (Snel)",
   "center": [5.7069, 51.2517],
   "zoom": 16,
   "glyphs": "https://api.pdok.nl/kadaster/brt-achtergrondkaart/ogc/v1/resources/fonts/{fontstack}/{range}.pbf",
@@ -79,8 +79,7 @@
           "waterloop", "#A9D4EE",
           "droogvallend", "#C2E0F2",
           "transparent"
-        ],
-        "fill-outline-color": "#88B9D8"
+        ]
       }
     },
     {
@@ -190,8 +189,7 @@
       "source-layer": "gebouwvlak",
       "maxzoom": 17,
       "paint": {
-        "fill-color": "#DDD0C8",
-        "fill-outline-color": "#B3A197"
+        "fill-color": "#DDD0C8"
       }
     },
     {
@@ -201,9 +199,8 @@
       "source-layer": "spoorbaandeellijn",
       "maxzoom": 17,
       "paint": {
-        "line-color": "#6E6E6E",
-        "line-width": 1.4,
-        "line-dasharray": [4, 2]
+        "line-color": "#7A7A7A",
+        "line-width": 1.4
       }
     },
     {
@@ -228,6 +225,7 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "straatnamen",
+      "minzoom": 14,
       "maxzoom": 17,
       "layout": {
         "text-field": "{label}",
@@ -238,7 +236,7 @@
       "paint": {
         "text-color": "#4A4742",
         "text-halo-color": "#FFFFFF",
-        "text-halo-width": 1.5
+        "text-halo-width": 1.2
       }
     },
     {
@@ -287,7 +285,7 @@
           ["get", "vistext"],
           "A-wegnummers", 4,
           "N-wegnummers", 3,
-          1.6
+          1.4
         ]
       }
     },
@@ -296,6 +294,7 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "begroeidterreindeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
         "fill-color": [
@@ -318,8 +317,7 @@
           "rietland", "#D5E4CE",
           "kwelder", "#D7E4D3",
           "#E4EED4"
-        ],
-        "fill-outline-color": "#CAD8B8"
+        ]
       }
     },
     {
@@ -327,6 +325,7 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "onbegroeidterreindeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
         "fill-color": [
@@ -339,8 +338,7 @@
           "onverhard", "#ECE6D8",
           "zand", "#F5ECC6",
           "#EFECE4"
-        ],
-        "fill-outline-color": "#DCD8CE"
+        ]
       }
     },
     {
@@ -348,10 +346,10 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "ondersteunendwaterdeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
-        "fill-color": "#CEE3D8",
-        "fill-outline-color": "#A7C9C0"
+        "fill-color": "#CEE3D8"
       }
     },
     {
@@ -359,6 +357,7 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "waterdeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
         "fill-color": [
@@ -367,7 +366,7 @@
           "greppel, droge sloot", "#CBE3EE",
           "#A9D4EE"
         ],
-        "fill-outline-color": "#7EB4D6"
+        "fill-outline-color": "#82B6D6"
       }
     },
     {
@@ -375,6 +374,7 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "ondersteunendwegdeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
         "fill-color": [
@@ -383,8 +383,7 @@
           "berm", "#DDE9CA",
           "verkeerseiland", "#E2DFD7",
           "#E2E8D5"
-        ],
-        "fill-outline-color": "#C9D3BA"
+        ]
       }
     },
     {
@@ -392,6 +391,7 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "wegdeel",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
         "fill-color": [
@@ -412,7 +412,7 @@
           "spoorbaan", "#DDDAD4",
           "#F5F3EE"
         ],
-        "fill-outline-color": "#C6C1B8"
+        "fill-outline-color": "#CCC7BE"
       }
     },
     {
@@ -420,10 +420,10 @@
       "type": "fill",
       "source": "opentopo",
       "source-layer": "overbruggingsdeel",
+      "minzoom": 17,
       "filter": ["==", "status", "bestaand"],
       "paint": {
-        "fill-color": "#E8E4DC",
-        "fill-outline-color": "#9E988E"
+        "fill-color": "#E8E4DC"
       }
     },
     {
@@ -431,11 +431,11 @@
       "type": "line",
       "source": "opentopo",
       "source-layer": "spoor",
+      "minzoom": 17,
       "filter": ["==", "status", "bestaand"],
       "paint": {
-        "line-color": "#6E6E6E",
-        "line-width": 1.6,
-        "line-dasharray": [4, 2]
+        "line-color": "#7A7A7A",
+        "line-width": 1.6
       }
     },
     {
@@ -443,31 +443,23 @@
       "type": "line",
       "source": "opentopo",
       "source-layer": "scheiding",
+      "minzoom": 18.5,
       "filter": ["==", "status", "bestaand"],
       "paint": {
-        "line-color": "#B5AEA3",
-        "line-width": 0.9
+        "line-color": "#BDB6AB",
+        "line-width": 0.8
       }
     },
     {
-      "id": "BGT - Panden (vulling)",
+      "id": "BGT - Panden",
       "type": "fill",
       "source": "opentopo",
       "source-layer": "pand",
+      "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
-        "fill-color": "#DDD0C8"
-      }
-    },
-    {
-      "id": "BGT - Panden (contour)",
-      "type": "line",
-      "source": "opentopo",
-      "source-layer": "pand",
-      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
-      "paint": {
-        "line-color": "#A39085",
-        "line-width": 0.9
+        "fill-color": "#DDD0C8",
+        "fill-outline-color": "#A39085"
       }
     },
     {
@@ -475,7 +467,7 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "pand_nummeraanduiding",
-      "minzoom": 18,
+      "minzoom": 18.5,
       "filter": ["==", "status", "bestaand"],
       "layout": {
         "text-field": "{tekst}",
@@ -486,7 +478,7 @@
       "paint": {
         "text-color": "#5C4E46",
         "text-halo-color": "#FFFFFF",
-        "text-halo-width": 1.2
+        "text-halo-width": 1
       }
     },
     {
@@ -494,6 +486,7 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "openbareruimtelabel",
+      "minzoom": 17,
       "filter": ["==", "status", "bestaand"],
       "layout": {
         "text-field": "{openbareruimtenaam}",
@@ -503,7 +496,7 @@
       "paint": {
         "text-color": "#3D3A35",
         "text-halo-color": "#FFFFFF",
-        "text-halo-width": 1.6
+        "text-halo-width": 1.2
       }
     }
   ]
