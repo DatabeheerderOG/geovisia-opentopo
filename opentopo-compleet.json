@@ -411,8 +411,7 @@
           "OV-baan", "#EFE0C9",
           "spoorbaan", "#DDDAD4",
           "#F5F3EE"
-        ],
-        "fill-outline-color": "#CCC7BE"
+        ]
       }
     },
     {
@@ -467,12 +466,15 @@
       "type": "symbol",
       "source": "opentopo",
       "source-layer": "pand_nummeraanduiding",
-      "minzoom": 18.5,
+      "minzoom": 17,
+      "maxzoom": 18,
       "filter": ["==", "status", "bestaand"],
       "layout": {
+        "visibility": "none",
         "text-field": "{tekst}",
         "text-font": ["Liberation Sans Regular"],
         "text-size": 10,
+        "text-rotate": ["-", 360, ["get", "hoek"]],
         "text-allow-overlap": false
       },
       "paint": {
@@ -487,16 +489,25 @@
       "source": "opentopo",
       "source-layer": "openbareruimtelabel",
       "minzoom": 17,
+      "maxzoom": 18,
       "filter": ["==", "status", "bestaand"],
       "layout": {
         "text-field": "{openbareruimtenaam}",
         "text-font": ["Liberation Sans Regular"],
-        "text-size": 12
+        "text-size": 11.5,
+        "text-rotate": ["-", 360, ["get", "hoek"]],
+        "text-allow-overlap": false,
+        "text-padding": 6
       },
       "paint": {
-        "text-color": "#3D3A35",
+        "text-color": [
+          "match",
+          ["get", "openbareruimtetype"],
+          "Water", "#3C769B",
+          "#3D3A35"
+        ],
         "text-halo-color": "#FFFFFF",
-        "text-halo-width": 1.2
+        "text-halo-width": 1.4
       }
     }
   ]
