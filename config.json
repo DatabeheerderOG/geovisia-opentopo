@@ -7,11 +7,11 @@
   },
   "styles": {
     "opentopo": {
-      "style": "opentopo-compleet.json",
+      "style": "opentopo-wmts-style.json",
       "tilejson": {
         "bounds": [3.2, 50.7, 7.3, 53.6],
         "minzoom": 0,
-        "maxzoom": 20
+        "maxzoom": 24
       }
     }
   }
