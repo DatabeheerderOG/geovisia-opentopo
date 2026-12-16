@@ -79,7 +79,8 @@
           "waterloop", "#A9D4EE",
           "droogvallend", "#C2E0F2",
           "transparent"
-        ]
+        ],
+        "fill-outline-color": "#88B9D8"
       }
     },
     {
@@ -189,7 +190,8 @@
       "source-layer": "gebouwvlak",
       "maxzoom": 17,
       "paint": {
-        "fill-color": "#DDD0C8"
+        "fill-color": "#DDD0C8",
+        "fill-outline-color": "#B3A197"
       }
     },
     {
@@ -317,7 +319,8 @@
           "rietland", "#D5E4CE",
           "kwelder", "#D7E4D3",
           "#E4EED4"
-        ]
+        ],
+        "fill-outline-color": "#C4D4B0"
       }
     },
     {
@@ -338,7 +341,8 @@
           "onverhard", "#ECE6D8",
           "zand", "#F5ECC6",
           "#EFECE4"
-        ]
+        ],
+        "fill-outline-color": "#D6D1C6"
       }
     },
     {
@@ -349,7 +353,8 @@
       "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
-        "fill-color": "#CEE3D8"
+        "fill-color": "#CEE3D8",
+        "fill-outline-color": "#A7C9C0"
       }
     },
     {
@@ -383,7 +388,8 @@
           "berm", "#DDE9CA",
           "verkeerseiland", "#E2DFD7",
           "#E2E8D5"
-        ]
+        ],
+        "fill-outline-color": "#C4CEB5"
       }
     },
     {
@@ -411,7 +417,8 @@
           "OV-baan", "#EFE0C9",
           "spoorbaan", "#DDDAD4",
           "#F5F3EE"
-        ]
+        ],
+        "fill-outline-color": "#C2BCB2"
       }
     },
     {
@@ -422,7 +429,8 @@
       "minzoom": 17,
       "filter": ["==", "status", "bestaand"],
       "paint": {
-        "fill-color": "#E8E4DC"
+        "fill-color": "#E8E4DC",
+        "fill-outline-color": "#9E988E"
       }
     },
     {
@@ -450,15 +458,26 @@
       }
     },
     {
-      "id": "BGT - Panden",
+      "id": "BGT - Panden (vulling)",
       "type": "fill",
       "source": "opentopo",
       "source-layer": "pand",
       "minzoom": 17,
       "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
       "paint": {
-        "fill-color": "#DDD0C8",
-        "fill-outline-color": "#A39085"
+        "fill-color": "#DDD0C8"
+      }
+    },
+    {
+      "id": "BGT - Panden (contour)",
+      "type": "line",
+      "source": "opentopo",
+      "source-layer": "pand",
+      "minzoom": 17,
+      "filter": ["all", ["==", "relatieve_hoogteligging", 0], ["==", "status", "bestaand"]],
+      "paint": {
+        "line-color": "#9E8B80",
+        "line-width": 0.9
       }
     },
     {
